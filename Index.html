@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aansh Keshri | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* Global Settings */
+*{ margin:0;
+     padding:0;
+      box-sizing:border-box;
+       font-family:'Poppins',sans-serif;
+       scroll-behavior:smooth;
+     }
+body{ background:#0f0f14;
+     color:white;
+     overflow-x:hidden;
+ }
+
+/* Loader */
+.loader-wrapper {
+     position: fixed;
+      inset: 0; 
+      background: #050505;
+       display: flex;
+        justify-content: center;
+         align-items: center;
+          z-index: 9999;
+           transition: 1s cubic-bezier(0.77, 0, 0.175, 1);
+         }
+.loader-ring {
+     width: 150px;
+      height: 150px;
+       border-radius: 50%;
+       background: conic-gradient(transparent, transparent, #00f7ff, #6a00ff); 
+       animation: rotate 1s linear infinite;
+        position: relative; 
+    }
+.loader-ring::before { 
+    content: "";
+     position: absolute; 
+     inset: 10px; 
+     background: #050505; 
+     border-radius: 50%;
+     }
+.loader-text-box {
+     position: absolute;
+      text-align: center;
+     }
+.loader-text { 
+    font-size: 20px;
+     letter-spacing: 5px;
+      font-weight: 700;
+       color: #00f7ff;
+        text-shadow: 0 0 10px #00f7ff;
+     }
+.load-perc { 
+    font-size: 16px;
+     color: white;
+      margin-top: 5px;
+     }
+@keyframes rotate {
+     100% { transform: rotate(360deg);
+     } }
+
+/* Navbar */
+nav{ 
+    position:fixed;
+     width:100%;
+     top:0;
+      display:flex;
+       justify-content:space-between;
+        align-items:center;
+         padding: 15px 5%;
+          background:rgba(255,255,255,0.05);
+           backdrop-filter:blur(10px);
+            z-index:1000;
+         }
+nav h2{ 
+    color:#00f7ff;
+     font-size: 1.5rem;
+ }
+nav ul{ 
+    display:flex;
+     list-style:none;
+     gap:20px;
+ }
+nav ul li a{ 
+    color:white;
+     text-decoration:none;
+     font-size: 14px;
+     transition:0.3s;
+ }
+nav ul li a:hover{
+     color:#00f7ff;
+ }
+
+/* Hero Section */
+.hero{ height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding: 0 20px; background:linear-gradient(-45deg,#0f0f14,#1a1a2e,#16213e,#0f3460); background-size:400% 400%; animation:bgMove 10s infinite; }
+@keyframes bgMove{ 0%{background-position:0% 50%;} 50%{background-position:100% 50%;} 100%{background-position:0% 50%;} }
+.hero h1{ font-size: clamp(35px, 8vw, 65px); font-weight: 700; margin-bottom: 10px; }
+.hero h2{ color:#00f7ff; height:35px; font-size: clamp(18px, 4vw, 26px); }
+
+/* About Section */
+.about { padding: 100px 5%; background: #0f0f14; text-align: center; }
+.about-container { max-width: 800px; margin: 0 auto; }
+.about h2 { font-size: 2.5rem; margin-bottom: 20px; color: #00f7ff; }
+.about p { font-size: 1.1rem; line-height: 1.8; color: #ccc; margin-bottom: 30px; }
+.skills-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; }
+.skill { background: rgba(0, 247, 255, 0.1); border: 1px solid #00f7ff; padding: 8px 20px; border-radius: 20px; font-size: 14px; font-weight: 600; }
+
+/* Projects Section */
+.projects{ padding:80px 5%; background:#111; text-align:center; }
+.project-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:30px; max-width: 1200px; margin: 40px auto; }
+.project-card { background: rgba(255, 255, 255, 0.05); padding: 20px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.1); transition: 0.4s; position: relative; overflow: hidden; }
+.project-card:hover { transform: translateY(-10px); border-color: #00f7ff; }
+.project-card img { width: 100%; border-radius: 12px; margin-bottom: 15px; }
+
+/* Contact & Buttons */
+.contact { padding: 80px 5%; text-align: center; }
+form { max-width: 500px; margin: 30px auto; display: flex; flex-direction: column; gap: 15px; }
+form input, form textarea { padding: 15px; border-radius: 10px; background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255,255,255,0.1); outline: none; }
+.send-btn { padding: 15px; border-radius: 30px; background: linear-gradient(90deg,#6a00ff,#00f7ff); color: white; border: none; cursor: pointer; font-weight: 700; }
+.whatsapp { position: fixed; bottom: 25px; left: 25px; background: #25D366; color: white; width: 55px; height: 55px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 28px; text-decoration: none; z-index: 5000; box-shadow: 0 5px 20px rgba(37,211,102,0.4); }
+
+/* Responsive */
+@media (max-width: 768px) {
+    nav ul { display: none; }
+    .hero h1 { font-size: 40px; }
+}
+.send-btn:hover{
+    transform: translateX(-10px);
+    transform: translateY(10px);
+     border-color: #ff3300;
+    box-shadow: #00f7ff;
+}
+h2{
+    padding: 30px;
+    padding-top: 30px;
+}
+.project-card:hover .live-btn {
+    transform: translateY(0); /* Hover par sahi jagah aayega */
+}
+
+.live-btn:hover {
+    box-shadow: 0 0 30px #00f7ff;
+    letter-spacing: 2px;
+}
+.project-btn-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6); /* Dark overlay on hover */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0; /* Shuru mein chhupa rahega */
+    transition: 0.5s ease;
+    backdrop-filter: blur(5px);
+    border-radius: 20px;
+}
+
+.project-card:hover .project-btn-container {
+    opacity: 1; /* Hover karne par dikhega */
+}
+
+.live-btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #00f7ff, #6a00ff);
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transform: translateY(20px); /* Niche se upar aane wali animation */
+    transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 0 20px rgba(0, 247, 255, 0.5);
+}
+.project-image {
+    max-width: 100%;       /* Card ki puri chaudai lega */
+    height:auto;     /* Aap apne hisaab se height set kar sakte hain */
+    border-radius: 8px; /* Agar aapko corners round chahiye toh */
+}
+.hero .send-btn{
+    margin-top: 50px;   /* Gap increase karega */
+}
+.skills-progress{
+    padding: 80px 5%;
+    background: #111;
+    text-align: center;
+}
+
+.skills-progress h2{
+    color:#00f7ff;
+    margin-bottom: 40px;
+}
+
+.skill-box{
+    max-width:600px;
+    margin:20px auto;
+    text-align:left;
+}
+.skill{
+    color:red;
+}
+.skill:hover{
+    color: aqua;
+    transition:0.5s;
+    transform:scale(1.1);
+}
+
+.skill-box p{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+.progress{
+    width:100%;
+    height:10px;
+    background:rgba(255,255,255,0.1);
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    height:100%;
+    background: linear-gradient(90deg,#6a00ff,#00f7ff);
+    border-radius:20px;
+    transition:1s;
+}
+.timeline{
+    padding:80px 5%;
+    background:#0f0f14;
+    text-align:center;
+}
+
+.timeline h2{
+    color:#00f7ff;
+    margin-bottom:40px;
+}
+
+.timeline-container{
+    max-width:800px;
+    margin:auto;
+}
+
+.timeline-item{
+    background:rgba(255,255,255,0.05);
+    padding:20px;
+    margin:20px 0;
+    border-left:4px solid #00f7ff;
+    border-radius:10px;
+    text-align:left;
+}
+.stats{
+    padding:80px 5%;
+    background:#111;
+    display:flex;
+    justify-content:center;
+    gap:60px;
+    flex-wrap:wrap;
+    text-align:center;
+}
+
+.stat-box h2{
+    font-size:40px;
+    color:#00f7ff;
+}
+
+.stat-box p{
+    color:#ccc;
+}
+.resume-btn{
+    margin-top:15px;
+    padding:12px 25px;
+    border-radius:30px;
+    border:2px solid #00f7ff;
+    color:#00f7ff;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.resume-btn:hover{
+    background:#00f7ff;
+    color:#000;
+}
+.social-links{
+    margin-top:20px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+
+.social-links a{
+    color:#00f7ff;
+    text-decoration:none;
+    font-weight:600;
+}
+.social-links a{
+    padding:10px 20px;
+    border-radius:30px;
+    background: linear-gradient(45deg,#833ab4,#fd1d1d,#fcb045);
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.social-links a:hover{
+    transform:scale(1.1);
+    transition: 0.5s;
+    box-shadow: 2px 5px 10px aqua;
+}
+.whatsapp:hover{
+    transform:scale(1.5);
+    transition: 0.5s;
+    background-color: aqua;
+
+}
+.send-btn:hover{
+    transform:scale(1.1);
+    transition: 0.5s;
+    color: red;
+    
+}
+
+.stat-box:hover{
+    transform:scale(1.1);
+    transition: 0.5s;
+}
+.skill-box:hover{
+    transform:scale(1.1);
+    transition: 0.5s;
+
+}
+.timeline-item:hover{
+    transform:scale(1.1);
+    transition: 0.5s;
+    color: aqua;
+}
+#typing {
+    color: #00f7ff;
+    text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+    min-height: 40px; /* Text aane se pehle layout jump na kare */
+}
+
+/* Cursor blinking effect */
+#typing::after {
+    content: '|';
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+/* Project Card Update for 3D Effect */
+.project-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px); /* Blurry glass effect */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transform-style: preserve-3d; /* 3D enable karta hai */
+    transform: perspective(1000px);
+}
+
+/* Jab mouse upar ho toh content hawa mein uthe */
+.project-card h3, .project-card p, .project-card img {
+    transform: translateZ(20px); /* Text thoda bahar niklega */
+}
+
+/* Glare effect ki styling (Library khud handle karegi par ye zaroori hai) */
+.js-tilt-glare {
+    border-radius: 20px;
+}
+/* Particles CSS */
+#particles-js {
+    position: fixed; /* Screen par fix rahega */
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1; /* Sabse peeche bhejne ke liye */
+    background-color: #0f0f14; /* Aapka body background color */
+}
+
+/* Hero section ka background transparent karein taaki particles dikhein */
+.hero {
+    background: transparent; /* Gradient hata diya taaki particles dikhein */
+}
+/*footer ko acha karnai kai liya*/
+.footer:hover{
+     transform:scale(1.1);
+    transition: 0.5s;
+    color: aqua;
+
+}
+a{
+    text-decoration: none;
+    color: white;
+}
+</style>
+</head>
+<body>
+    <div id="particles-js"></div>
+    
+
+<div class="loader-wrapper" id="loader">
+    <div class="loader-ring"></div>
+    <div class="loader-text-box">
+        <div class="loader-text">AANSH</div>
+        <div class="load-perc" id="perc">100%</div>
+    </div>
+</div>
+
+<nav>
+    <h2>Aansh Keshri</h2>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<section class="hero" id="home">
+    <h1>I'm Aansh Keshri 👋</h1>
+    <h2 id="typing"></h2> 
+    
+    <button class="send-btn" onclick="document.getElementById('about').scrollIntoView()">Explore More</button>
+    <a href="#" class="resume-btn">Download CV</a>
+</section>
+<section class="about" id="about">
+    <div class="about-container">
+        <h2>About Me</h2>
+        <p>
+            Hello! I'm <b>Aansh Keshri</b>, a passionate Frontend Developer and Creative Designer. 
+            I love building clean, modern, and user-friendly websites. With a strong eye for detail 
+            and a love for coding, I transform ideas into interactive digital experiences. 
+            Currently, I am focusing on mastering modern web technologies to build scalable applications.
+        </p>
+        <div class="skills-tags">
+            <span class="skill">HTML</span>
+            <span class="skill">CSS</span>
+            <span class="skill">JavaScript</span>
+            <span class="skill">Responsive Design</span>
+            <span class="skill">UI/UX Design</span>
+            <span class="skill">Web Animation</span>
+            <span class="skill">Web Frontend</span>
+        </div>
+    </div>
+</section>
+<section class="timeline">
+    <h2>My Journey 🚀</h2>
+
+    <div class="timeline-container">
+        <div class="timeline-item">
+            <h3>2018-2019</h3>
+            <p>Started learning HTML & CSS.</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>2020-2022</h3>
+            <p>Built multiple frontend projects and responsive websites.</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>2026</h3>
+            <p>Working on modern UI & JavaScript based applications.</p>
+        </div>
+    </div>
+</section>
+
+<section class="skills-progress">
+    <h2>My Skills Level 💻</h2>
+
+    <div class="skill-box">
+        <p>HTML <span>95%</span></p>
+        <div class="progress">
+            <div class="progress-bar" style="width:95%"></div>
+        </div>
+    </div>
+
+    <div class="skill-box">
+        <p>CSS <span>90%</span></p>
+        <div class="progress">
+            <div class="progress-bar" style="width:90%"></div>
+        </div>
+    </div>
+
+    <div class="skill-box">
+        <p>JavaScript <span>75%</span></p>
+        <div class="progress">
+            <div class="progress-bar" style="width:75%"></div>
+        </div>
+    </div>
+
+    <div class="skill-box">
+        <p>UI/UX Design <span>80%</span></p>
+        <div class="progress">
+            <div class="progress-bar" style="width:80%"></div>
+        </div>
+    </div>
+</section>
+<section class="stats">
+    <div class="stat-box">
+        <h2>15+</h2>
+        <p>Projects Completed</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>10+</h2>
+        <p>Happy Clients</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>3+</h2>
+        <p>Years Learning</p>
+    </div>
+</section>
+
+
+<section class="projects" id="projects">
+    <h1>My Projects 🚀</h1>
+    <div class="project-grid">
+        <div class="project-card">
+    <img src="worldwide-e-commerce-concept_23-2147657845.avif" alt="Project">
+    
+    <div class="project-btn-container">
+        <a href="ecommerce/Main.html" class="live-btn">LIVE PREVIEW</a>
+    </div>
+
+    <h3>E-Commerce Website</h3>
+    <p>Modern shopping UI logic.</p>
+</div>
+        <div class="project-card">
+    <img src="download.jfif" alt="Project">
+    
+    <div class="project-btn-container">
+        <a href="Coaching Center/Main.html" class="live-btn">LIVE PREVIEW</a>
+    </div>
+
+    <h3>Coaching Center</h3>
+    <p>Best Class Coaching Center.</p>
+    </div>
+
+
+        <div class="project-card">
+    <img src="images.jfif" alt="Restaurant Interior">
+    
+    <div class="project-btn-container">
+        <a href="Restaurant Website/Main.html" class="live-btn">LIVE PREVIEW</a>
+    </div>
+
+    <h3>Restaurent Website</h3>
+    <p>Best food provide in our Restaurent.</p>
+        </div>
+            <div class="project-card">
+    <img src="3d-flat-icon-kids-using-computers-classroom-with-technology-integration-new-school-year-ca_980716-212423.avif" alt="Project">
+    
+    <div class="project-btn-container">
+        <a href="Aansh/Main.html" class="live-btn">LIVE PREVIEW</a>
+    </div>
+
+    <h3>Coaching Center-(2)</h3>
+    <p>Best Class Coaching Center.</p>
+    </div>
+        </div>
+</section>
+<div class="social-links">
+    <a href="https://instagram.com/aans.hkeshri" target="_blank">
+    Instagram
+</a>
+
+    <a href="#">LinkedIn</a>
+    <a href="#">GitHub</a>
+</div>
+
+
+<section class="contact" id="contact">
+    <h2>Get In Touch 📩</h2>
+    <div class="name">
+    <form onsubmit="sendWhatsApp(event)">
+        <input type="text" id="name" placeholder="Full Name" required>
+        <input type="text" id="name" placeholder="Phone Number" required>
+        <textarea id="msg" rows="5" placeholder="Tell me about your project..." required></textarea>
+        <a href="https://wa.me/918536094939" class="send-btn">Send to WhatsApp</a></div>
+    </form>
+    <a href="https://wa.me/918536094939" class="whatsapp" target="_blank">💬</a>
+    <div class="top">
+    <button id="scrollTop" onclick="window.scrollTo(0,0)" style="display:none; position:fixed; bottom:90px; right:25px; background:#00f7ff; border:none; border-radius:50%; width:45px; height:45px; cursor:pointer; z-index:1000; box-shadow: 0 0 15px #00f7ff;">↑</button>
+</section></div>
+<div class="footer">
+<footer style="padding: 40px 5%; background: #050505; text-align: center; border-top: 1px solid rgba(255,255,255,0.1);">
+    <p>&copy; 2026 Aansh Keshri. All Rights Reserved.</p>
+    <p style="font-size: 12px; color: #666; margin-top: 10px;">Designed & Built with ❤️ by Aansh</p>
+</footer></div>
+
+<script>
+    window.onscroll = function() {
+    let btn = document.getElementById("scrollTop");
+    if (document.documentElement.scrollTop > 300) {
+        btn.style.display = "block";
+    } else {
+        btn.style.display = "none";
+    }
+};
+/* Loader */
+let count = 0;
+let perc = document.getElementById("perc");
+let loader = document.getElementById("loader");
+let loadInterval = setInterval(() => {
+    count += Math.floor(Math.random() * 10) + 1;
+    if (count >= 100) {
+        count = 100;
+        clearInterval(loadInterval);
+        setTimeout(() => { loader.style.transform = "translateY(-100%)"; }, 500);
+    }
+    perc.innerText = count + "%";
+}, 50);
+
+/* Typing Effect */
+const text = "Frontend Developer | Creative Designer";
+let i = 0;
+function typing(){
+    if(i < text.length){
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typing, 70);
+    }
+}
+setTimeout(typing, 1500);
+
+/* WhatsApp */
+function sendWhatsApp(e){
+    e.preventDefault();
+    let name = document.getElementById("name").value;
+    let msg = document.getElementById("msg").value;
+    let url = "https://wa.me/918536094939?text=" + "Hi Aansh, my name is " + name + ". " + msg;
+    window.open(url, '_blank');
+}
+const dev = {
+  name: 'Aansh Keshri',
+  skills: ['React', 'CSS3', 'JS'],
+  hardWorker: true
+}
+    // Initialize Tilt Effect
+    VanillaTilt.init(document.querySelectorAll(".project-card, .skill-box, .stat-box"), {
+        max: 15,           // Kitna zyada tilt karega (degrees)
+        speed: 400,        // Animation ki speed
+        glare: true,       // Chamak (shine) effect
+        "max-glare": 0.2,  // Chamak kitni strong hogi
+    });
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
+
+<script>
+    // Initialize Tilt Effect
+    VanillaTilt.init(document.querySelectorAll(".project-card, .skill-box, .stat-box"), {
+        max: 15,           // Kitna zyada tilt karega (degrees)
+        speed: 400,        // Animation ki speed
+        glare: true,       // Chamak (shine) effect
+        "max-glare": 0.2,  // Chamak kitni strong hogi
+    });
+</script>
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+<script>
+    particlesJS("particles-js", {
+        "particles": {
+            "number": {
+                "value": 80, // Particles ki ginti
+                "density": {
+                    "enable": true,
+                    "value_area": 800
+                }
+            },
+            "color": {
+                "value": "#00f7ff" // Aapka Cyan color
+            },
+            "shape": {
+                "type": "circle", // Dots ki shape
+                "stroke": {
+                    "width": 0,
+                    "color": "#000000"
+                },
+            },
+            "opacity": {
+                "value": 0.5,
+                "random": false,
+            },
+            "size": {
+                "value": 3,
+                "random": true,
+            },
+            "line_linked": { // Lines jo dots ko jodti hain
+                "enable": true,
+                "distance": 150,
+                "color": "#6a00ff", // Aapka Purple color
+                "opacity": 0.4,
+                "width": 1
+            },
+            "move": {
+                "enable": true,
+                "speed": 4, // Movement speed
+                "direction": "none",
+                "random": false,
+                "straight": false,
+                "out_mode": "out",
+                "bounce": false,
+            }
+        },
+        "interactivity": {
+            "detect_on": "canvas",
+            "events": {
+                "onhover": {
+                    "enable": true,
+                    "mode": "repulse" // Mouse aane par dur bhagenge
+                },
+                "onclick": {
+                    "enable": true,
+                    "mode": "push" // Click par naye particles banenge
+                },
+                "resize": true
+            },
+        },
+        "retina_detect": true
+    });
+</script>
+
+</body>
+</html>
